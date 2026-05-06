@@ -1,15 +1,14 @@
 package org.example;
 
 import java.util.Arrays;
-import java.util.OptionalDouble;
 
 public class Stats {
 
     public int maximumUsingForLoop(int[] vals) {
         int highest = vals[0];
-        for (int i = 0; i < vals.length; i++) {
-            if (vals[i] > highest) {
-                highest = vals[i];
+        for (int x : vals) {
+            if (x > highest) {
+                highest = x;
             }
         }
         return highest;
@@ -40,24 +39,22 @@ public class Stats {
             return 0;
         }
         int total = sumUsingForLoop(vals);
-        int ans = total / vals.length;
-        return ans;
+        return total / vals.length;
     }
 
     public int maximumUsingStream(int[] vals) {
-        return Arrays.stream(vals).max().getAsInt();
+        return Arrays.stream(vals).max().orElse(0);
     }
 
     public int minimumUsingStream(int[] vals) {
-        return Arrays.stream(vals).reduce((a, b) -> Math.min(a, b)).orElse(0);
+        return Arrays.stream(vals).reduce(Math::min).orElse(0);
     }
 
     public int sumUsingStream(int[] vals) {
-        return Arrays.stream(vals).reduce(0, (a, b) -> a + b);
+        return Arrays.stream(vals).reduce(0, Integer::sum);
     }
 
     public int averageUsingStream(int[] vals) {
-        OptionalDouble res = Arrays.stream(vals).average();
-        return (int) res.orElse(0.0);
+        return (int) Arrays.stream(vals).average().orElse(0.0);
     }
 }

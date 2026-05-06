@@ -4,11 +4,20 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        Stats myStats = new Stats();
+        int[] numbers = {4, 8, 15, 16, 23, 42};
+
+        System.out.println("--- Loop Results ---");
+        System.out.println("Max: " + myStats.maximumUsingForLoop(numbers));
+        System.out.println("Min: " + myStats.minimumUsingForLoop(numbers));
+        System.out.println("Sum: " + myStats.sumUsingForLoop(numbers));
+        System.out.println("Average: " + myStats.averageUsingForLoop(numbers));
+
+        System.out.println("\n--- Stream Results ---");
+        System.out.println("Max: " + myStats.maximumUsingStream(numbers));
+        System.out.println("Min: " + myStats.minimumUsingStream(numbers));
+        System.out.println("Sum: " + myStats.sumUsingStream(numbers));
+        System.out.println("Average: " + myStats.averageUsingStream(numbers));
     }
 }

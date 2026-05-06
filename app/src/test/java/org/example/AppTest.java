@@ -3,12 +3,34 @@
  */
 package org.example;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
-class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+public class AppTest {
+
+    Stats s = new Stats();
+    int[] data = {5, 10, 15};
+
+    @Test
+    public void checkLoopLogic() {
+        assertEquals(15, s.maximumUsingForLoop(data));
+        assertEquals(5, s.minimumUsingForLoop(data));
+        assertEquals(30, s.sumUsingForLoop(data));
+        assertEquals(10, s.averageUsingForLoop(data));
+    }
+
+    @Test
+    public void checkStreamLogic() {
+        assertEquals(15, s.maximumUsingStream(data));
+        assertEquals(5, s.minimumUsingStream(data));
+        assertEquals(30, s.sumUsingStream(data));
+        assertEquals(10, s.averageUsingStream(data));
+    }
+
+    @Test
+    public void checkSingleElement() {
+        int[] single = {7};
+        assertEquals(7, s.sumUsingStream(single));
+        assertEquals(7, s.averageUsingForLoop(single));
     }
 }
